@@ -1,0 +1,77 @@
+body {
+  margin: 0;
+  font-family: sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #2f3e6b, #7d8fbd);
+}
+
+.card {
+  background: #eee;
+  padding: 25px;
+  border-radius: 12px;
+  width: 300px;
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 15px;
+}
+
+.tab {
+  display: flex;
+  background: #ddd;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+.tab button {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.tab .active {
+  background: linear-gradient(90deg, #7d8fbd, #2f3e6b);
+  color: white;
+  border-radius: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #7d8fbd, #2f3e6b);
+  color: white;
+  cursor: pointer;
+}
+
+.text {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.text a {
+  color: #5a6fa8;
+  text-decoration: none;
+}
+
+.small {
+  font-size: 11px;
+  text-align: left;
+  color: gray;
+}

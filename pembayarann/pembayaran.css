@@ -1,0 +1,487 @@
+/* ═══════════════════════════════════════
+   VictorySport – pembayaran.css (Self-contained)
+   ═══════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:        #1a2744;
+  --navy-dark:   #141e38;
+  --accent:      #2a52be;
+  --accent-dark: #1e3d99;
+  --gold:        #f5a623;
+  --red:         #e0444c;
+  --red-bg:      #fdecec;
+  --white:       #ffffff;
+  --light:       #f5f6fa;
+  --gray:        #7a8499;
+  --border:      #e0e4ef;
+  --shadow:      0 2px 16px rgba(26,39,68,.10);
+  --font:        'Poppins', sans-serif;
+}
+
+* { font-family: var(--font); }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--light);
+  color: var(--navy);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── KEYFRAMES ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(.92) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── NAVBAR ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  background: var(--navy-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 56px;
+}
+
+.nav-logo {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: -.01em;
+}
+.nav-logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,.78);
+  text-decoration: none;
+  font-size: .82rem;
+  font-weight: 500;
+  transition: color .2s;
+}
+.nav-links a:hover,
+.nav-links a.active { color: var(--white); }
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--white);
+  font-size: .85rem;
+  font-weight: 600;
+}
+.nav-user svg { width: 22px; height: 22px; }
+
+/* ─── MAIN WRAPPER ─── */
+main {
+  margin-top: 56px;
+  flex: 1;
+  padding: 28px 40px 56px;
+  max-width: 1000px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ─── PAGE HEADER ─── */
+.page-header {
+  padding: 24px 0 6px;
+  animation: fadeUp .45s ease both;
+}
+.page-header h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.timer-line {
+  font-size: .85rem;
+  color: var(--gray);
+  margin: 8px 0 4px;
+}
+.timer-badge {
+  display: inline-block;
+  background: var(--red-bg);
+  color: var(--red);
+  font-weight: 700;
+  padding: 1px 10px;
+  border-radius: 5px;
+}
+.warning-line {
+  font-size: .82rem;
+  color: var(--gray);
+  margin-bottom: 24px;
+}
+
+/* ─── PAYMENT LAYOUT ─── */
+.payment-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 28px 32px;
+  animation: fadeUp .5s ease .05s both;
+}
+
+@media (max-width: 760px) {
+  .payment-wrap { grid-template-columns: 1fr; }
+}
+
+.col-divider {
+  border-left: 1px solid var(--border);
+  padding-left: 40px;
+}
+@media (max-width: 760px) {
+  .col-divider { border-left: none; padding-left: 0; border-top: 1px solid var(--border); padding-top: 24px; }
+}
+
+/* ─── DETAIL BOOKING ─── */
+.section-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+
+.court-box {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+.court-box .c-name { font-size: .92rem; font-weight: 700; color: var(--navy); }
+.court-box .c-type { font-size: .78rem; color: var(--gray); margin-top: 2px; }
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: .86rem;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+.detail-row span:first-child { color: var(--navy); }
+.detail-row span:last-child { font-weight: 600; }
+
+.detail-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 14px 0;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: .92rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+.total-row span:last-child {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+/* ─── INFORMASI PEMBAYARAN ─── */
+.payment-intro {
+  font-size: .82rem;
+  color: var(--gray);
+  margin-bottom: 14px;
+}
+
+.bank-box {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 22px;
+}
+.bank-logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.bank-logo svg { width: 20px; height: 20px; }
+
+.rek-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: .86rem;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.rek-row .rek-number { font-weight: 800; font-size: .95rem; }
+
+.btn-copy {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  font-size: .72rem;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--light);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+.btn-copy:hover { background: #eef2ff; border-color: var(--accent); }
+.btn-copy svg { width: 12px; height: 12px; }
+.btn-copy.copied { color: var(--accent); border-color: var(--accent); }
+
+.an-rek {
+  font-size: .8rem;
+  color: var(--gray);
+}
+
+/* ─── BUKTI PEMBAYARAN ─── */
+.upload-intro {
+  font-size: .82rem;
+  color: var(--gray);
+  margin-bottom: 12px;
+}
+
+.upload-box {
+  border: 1.5px dashed var(--border);
+  border-radius: 8px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  position: relative;
+  text-align: center;
+  transition: border-color .2s, background .2s;
+}
+.upload-box.dragover { border-color: var(--accent); background: #eef2ff; }
+
+.btn-pilih-file {
+  padding: 8px 24px;
+  background: var(--accent);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  font-size: .82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+.btn-pilih-file:hover { background: var(--accent-dark); transform: scale(1.02); }
+
+.upload-hint {
+  font-size: .72rem;
+  color: var(--gray);
+}
+
+.file-preview {
+  font-size: .8rem;
+  color: var(--navy);
+  font-weight: 600;
+  display: none;
+}
+.file-preview.show { display: block; }
+
+.note-line {
+  font-size: .78rem;
+  color: var(--gray);
+  margin-bottom: 24px;
+}
+
+/* ─── CONFIRM BUTTON ─── */
+.btn-confirm-pay {
+  display: block;
+  width: 100%;
+  padding: 12px 0;
+  background: var(--navy);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  font-size: .88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+.btn-confirm-pay:hover { background: var(--accent-dark); transform: scale(1.01); }
+
+/* ─── PROCESSING MODAL OVERLAY ─── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20,30,56,.45);
+  backdrop-filter: blur(2px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+}
+.modal-overlay.show { display: flex; }
+
+.modal-box {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 36px 48px;
+  text-align: center;
+  box-shadow: 0 12px 48px rgba(20,30,56,.25);
+  max-width: 360px;
+  width: 90%;
+  animation: popIn .3s ease both;
+}
+
+.modal-spinner {
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  animation: spin .8s linear infinite;
+}
+
+.modal-status {
+  font-size: .88rem;
+  color: var(--gray);
+  margin-bottom: 6px;
+}
+.modal-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 22px;
+}
+
+.btn-modal-back {
+  padding: 11px 28px;
+  background: var(--navy);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  font-size: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, transform .15s;
+  display: none;
+}
+.btn-modal-back.show { display: inline-block; }
+.btn-modal-back:hover { background: var(--accent-dark); transform: scale(1.02); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--navy-dark);
+  padding: 28px 40px 16px;
+}
+
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.footer-brand .f-logo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--white);
+}
+.footer-brand .f-logo span { color: var(--gold); }
+
+.social-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+.soc-btn {
+  width: 30px; height: 30px;
+  border-radius: 6px;
+  background: rgba(255,255,255,.09);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background .2s;
+}
+.soc-btn:hover { background: var(--accent); }
+.soc-btn svg { width: 13px; height: 13px; fill: var(--white); }
+
+.footer-mid {
+  font-size: .8rem;
+  color: rgba(255,255,255,.5);
+  text-align: center;
+  flex: 1;
+}
+
+.footer-contacts { display: flex; flex-direction: column; gap: 7px; }
+.f-contact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .78rem;
+  color: rgba(255,255,255,.65);
+}
+.f-contact svg { width: 13px; height: 13px; color: var(--gold); flex-shrink: 0; }
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 14px;
+  font-size: .7rem;
+  color: rgba(255,255,255,.25);
+
+  /* Efek blur untuk background saat modal muncul */
+.blur-content {
+    filter: blur(5px);
+    pointer-events: none; /* Agar user tidak bisa klik tombol di balik modal */
+    transition: 0.3s;
+}
+
+/* Styling untuk Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none; /* Sembunyikan default */
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+.modal-box {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+}

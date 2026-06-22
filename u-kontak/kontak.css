@@ -1,0 +1,220 @@
+/* ═══════════════════════════════════════
+   VictorySport – kontak.css (Self-contained)
+   ═══════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:        #1a2744;
+  --navy-dark:   #141e38;
+  --accent:      #2a52be;
+  --accent-dark: #1e3d99;
+  --gold:        #f5a623;
+  --white:       #ffffff;
+  --light:       #f5f6fa;
+  --gray:        #7a8499;
+  --border:      #e0e4ef;
+  --shadow:      0 2px 16px rgba(26,39,68,.10);
+  --font:        'Poppins', sans-serif;
+}
+
+* { font-family: var(--font); }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: var(--navy);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── KEYFRAMES ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── NAVBAR ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  background: var(--navy-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 56px;
+}
+
+.nav-logo {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: -.01em;
+}
+.nav-logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,.78);
+  text-decoration: none;
+  font-size: .82rem;
+  font-weight: 500;
+  transition: color .2s;
+}
+.nav-links a:hover,
+.nav-links a.active { color: var(--white); }
+
+.nav-btns { display: flex; gap: 8px; }
+
+.btn-outline {
+  padding: 6px 18px;
+  border: 1.5px solid rgba(255,255,255,.45);
+  border-radius: 5px;
+  color: var(--white);
+  background: transparent;
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+.btn-filled {
+  padding: 6px 18px;
+  border: none;
+  border-radius: 5px;
+  background: var(--accent);
+  color: var(--white);
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s;
+}
+.btn-filled:hover { background: var(--accent-dark); }
+
+/* ─── MAIN WRAPPER ─── */
+main {
+  margin-top: 56px;
+  flex: 1;
+}
+
+/* ─── PAGE HEADER ─── */
+.page-header {
+  padding: 28px 40px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.page-header h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+/* ─── KONTAK SECTION ─── */
+.kontak-section {
+  padding: 28px 40px 56px;
+  animation: fadeUp .5s ease both;
+}
+
+.kontak-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 18px;
+}
+
+.kontak-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kontak-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.kontak-item svg {
+  width: 18px;
+  height: 18px;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--navy-dark);
+  padding: 28px 40px 16px;
+}
+
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.footer-brand .f-logo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--white);
+}
+.footer-brand .f-logo span { color: var(--gold); }
+
+.social-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+.soc-btn {
+  width: 30px; height: 30px;
+  border-radius: 6px;
+  background: rgba(255,255,255,.09);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background .2s;
+}
+.soc-btn:hover { background: var(--accent); }
+.soc-btn svg { width: 13px; height: 13px; fill: var(--white); }
+
+.footer-mid {
+  font-size: .8rem;
+  color: rgba(255,255,255,.5);
+  text-align: center;
+  flex: 1;
+}
+
+.footer-contacts { display: flex; flex-direction: column; gap: 7px; }
+.f-contact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .78rem;
+  color: rgba(255,255,255,.65);
+}
+.f-contact svg { width: 13px; height: 13px; color: var(--gold); flex-shrink: 0; }
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 14px;
+  font-size: .7rem;
+  color: rgba(255,255,255,.25);
+}

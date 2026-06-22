@@ -1,0 +1,72 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* FIX FOOTER: Membuat body jadi container flex */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  color: #222;
+  background: #f3f4f6;
+  display: flex;
+  flex-direction: column;
+}
+
+/* NAVBAR */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: #141e38;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 56px;
+}
+
+.nav-logo { font-size: 1.3rem; font-weight: 800; color: #fff; text-decoration: none; }
+.nav-logo span { color: #f5a623; }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { color: rgba(255,255,255,.78); text-decoration: none; font-size: .82rem; font-weight: 500; }
+.nav-links a:hover { color: #fff; }
+.nav-user { display: flex; align-items: center; gap: 8px; color: #fff; cursor: pointer; font-size: .85rem; }
+.nav-user .icon { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.15); display: flex; justify-content: center; align-items: center; }
+
+/* MAIN: Dibuat flex: 1 agar mendorong footer ke bawah */
+main { 
+  padding: 80px 40px 40px; 
+  flex: 1; 
+}
+
+.page-header { padding-bottom: 24px; border-bottom: 1px solid #e5e7eb; margin-bottom: 24px; }
+.page-header h1 { font-size: 1.6rem; font-weight: 700; color: #1a2a3a; }
+
+/* SEARCH */
+.search-bar { width: 100%; padding: 12px 16px; border: 1px solid #e5e7eb; border-radius: 10px; background: #fff; font-size: 0.88rem; outline: none; margin-bottom: 20px; }
+.search-bar:focus { border-color: #2563eb; }
+
+/* TABLE */
+.table-wrap { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; }
+table { width: 100%; border-collapse: collapse; }
+thead th { background: #fafbfc; font-size: 0.83rem; font-weight: 700; color: #444; text-align: center; padding: 14px 16px; border-bottom: 1px solid #e5e7eb; }
+tbody td { font-size: 0.85rem; color: #333; text-align: center; padding: 16px; border-bottom: 1px solid #f0f1f3; }
+tbody td:nth-child(2) { text-align: left; font-weight: 500; }
+
+.badge { display: inline-block; padding: 5px 18px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; }
+.badge-booked { background: #dbe3fb; color: #4c5fab; }
+.badge-selesai { background: #d6f0db; color: #4a8a5a; }
+
+/* FOOTER */
+footer { background: #141e38; padding: 28px 40px 16px; width: 100%; }
+.footer-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.footer-brand .f-logo { font-size: 1.25rem; font-weight: 800; color: #fff; }
+.footer-brand .f-logo span { color: #f5a623; }
+.footer-mid { font-size: .8rem; color: rgba(255,255,255,.5); text-align: center; flex: 1; }
+.footer-contacts { display: flex; flex-direction: column; gap: 7px; }
+.f-contact { font-size: .78rem; color: rgba(255,255,255,.65); }
+.footer-bottom { text-align: center; padding-top: 14px; font-size: .7rem; color: rgba(255,255,255,.25); }

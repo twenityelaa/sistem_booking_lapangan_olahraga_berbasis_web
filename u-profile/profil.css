@@ -1,0 +1,129 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Segoe UI', sans-serif;
+    color: #222;
+    background: #f3f4f6;
+}
+
+/* NAVBAR */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: #141e38;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 56px;
+}
+
+.nav-logo { font-size: 1.3rem; font-weight: 800; color: #fff; text-decoration: none; }
+.nav-logo span { color: #f5a623; }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { color: rgba(255,255,255,.78); text-decoration: none; font-size: .82rem; font-weight: 500; }
+.nav-links a:hover { color: #fff; }
+.nav-user { display: flex; align-items: center; gap: 8px; color: #fff; cursor: pointer; font-size: .85rem; }
+.nav-user .icon { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.15); display: flex; justify-content: center; align-items: center; }
+
+
+/* MAIN */
+.main {
+    flex: 1;
+    padding: 80px 40px 60px;
+}
+
+.page-header {
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 28px;
+}
+.page-header h1 { font-size: 1.6rem; font-weight: 700; color: #1a2a3a; }
+
+/* CARD */
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 28px;
+  max-width: 720px;
+  margin-bottom: 24px;
+}
+
+/* PROFIL FIELDS */
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.field-row label {
+  width: 60px;
+  font-size: 0.88rem;
+  color: #333;
+  flex-shrink: 0;
+}
+.field-row input {
+  flex: 1;
+  max-width: 320px;
+  padding: 10px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-family: inherit;
+  color: #333;
+  outline: none;
+}
+.field-row input:focus { border-color: #2563eb; }
+.field-row input[readonly] { background: #fafbfc; color: #777; }
+.edit-link {
+  color: #2563eb;
+  font-size: 0.85rem;
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+.edit-link:hover { text-decoration: underline; }
+
+.bergabung { font-size: 0.85rem; color: #444; margin-top: 4px; }
+.bergabung strong { font-weight: 700; }
+
+/* GANTI PASSWORD */
+.card h2 { font-size: 1.05rem; font-weight: 700; color: #1a2a3a; margin-bottom: 20px; }
+
+/* SIMPAN BUTTON */
+.btn-wrap { max-width: 720px; display: flex; justify-content: flex-end; }
+.btn-simpan {
+  background: #1e2a52;
+  color: #fff; border: none;
+  padding: 13px 44px; border-radius: 8px;
+  font-size: 1rem; font-weight: 600; cursor: pointer;
+  font-family: inherit;
+}
+.btn-simpan:hover { background: #2a3a6b; }
+
+/* FOOTER */
+footer {
+    background: #141e38;
+    padding: 28px 40px 16px;
+    width: 100%;
+    margin-top: auto;
+}
+.footer-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.footer-brand .f-logo { font-size: 1.25rem; font-weight: 800; color: #fff; }
+.footer-brand .f-logo span { color: #f5a623; }
+.footer-mid { font-size: .8rem; color: rgba(255,255,255,.5); text-align: center; flex: 1; }
+.footer-contacts { display: flex; flex-direction: column; gap: 7px; }
+.f-contact { font-size: .78rem; color: rgba(255,255,255,.65); }
+.footer-bottom { text-align: center; padding-top: 14px; font-size: .7rem; color: rgba(255,255,255,.25); }
